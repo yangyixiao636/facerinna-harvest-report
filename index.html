@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facerinna 收割广告架构分析</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #333; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 40px; border-left: 4px solid #3498db; padding-left: 15px; }
+        h3 { color: #7f8c8d; margin-top: 25px; }
+        table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #3498db; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .highlight { background-color: #fff3cd; }
+        .warning { color: #e74c3c; font-weight: bold; }
+        .success { color: #27ae60; font-weight: bold; }
+        ul { margin: 10px 0; }
+        li { margin: 5px 0; }
+        hr { border: none; border-top: 1px solid #eee; margin: 30px 0; }
+        .summary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">Facerinna 收割广告架构分析</p><p>分析日期: 2026-04-23  
+数据周期: 近14天  
+分析框架: 收割广告架构分析（花费/订单/ROI/CTR）</p><p>---</p><p>#<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">一、整体概览</p><p><tr><td>国家 <tr><td>账户数 <tr><td>系列数 <tr><td>总花费 <tr><td>总订单 <tr><td>GMV <tr><td>ROAS</td><td>
+</td></tr>------</td></tr>--------</td></tr>--------</td></tr>--------</td></tr>--------</td></tr>-----</td></tr>------</td></tr>
+<tr><td>ID <tr><td>2 <tr><td>18 <tr><td>$5,600 <tr><td>3,390 <tr><td>$11,447 <tr><td>2.04x</td><td>
+<tr><td>MY <tr><td>2 <tr><td>16 <tr><td>$2,386 <tr><td>905 <tr><td>$6,683 <tr><td>2.80x</td><td>
+<tr><td>TH <tr><td>1 <tr><td>9 <tr><td>$3,473 <tr><td>90 <tr><td>$832 <tr><td>0.24x</td><td></p><p>关键发现:
+- ID/MY市场收割效果好，ROAS均超过2x
+- TH市场表现极差，ROAS仅0.24x，大量花费在品牌知名度广告但无转化
+- MY市场ROAS最高(2.80x)，但Elio账户(WZ-02)几乎无花费</p><p>---</p><p>#<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">二、分市场详细分析</p><p>##<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">2.1 ID（印度尼西亚）市场</p><p>###<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">账户1: Facerinna-ID-WZ-02 (1229933172394999)
+账户表现: 花费$2,660 <tr><td>订单1,835 <tr><td>GMV $6,213 <tr><td>ROAS 2.34x</p><p><tr><td>系列名称 <tr><td>预算 <tr><td>花费 <tr><td>订单 <tr><td>ROAS <tr><td>CTR <tr><td>类型</td><td>
+</td></tr>----------</td></tr>------</td></tr>------</td></tr>------</td></tr>------</td></tr>-----</td></tr>------</td></tr>
+<tr><td>Lynn_sale_销量_ABO_再营销_有目录 <tr><td>ABO <tr><td>$942 <tr><td>476 <tr><td>1.73x <tr><td>1.0% <tr><td>目录+再营销</td><td>
+<tr><td>Lynn_sale_ABO_拉新_有目录 <tr><td>ABO <tr><td>$755 <tr><td>553 <tr><td>2.48x <tr><td>0.8% <tr><td>目录+拉新</td><td>
+<tr><td>Lynn_销量_conv_ABO_套组_有目录 <tr><td>ABO <tr><td>$273 <tr><td>300 <tr><td>3.72x <tr><td>0.7% <tr><td>套组</td><td>
+<tr><td>Lynn_销量_conv_CBO_美白防晒_有目录 <tr><td>CBO <tr><td>$233 <tr><td>151 <tr><td>2.20x <tr><td>0.8% <tr><td>美白防晒</td><td>
+<tr><td>Lynn_销量_conv_ABO_美白防晒_有目录 <tr><td>ABO <tr><td>$228 <tr><td>100 <tr><td>1.48x <tr><td>0.7% <tr><td>美白防晒</td><td>
+<tr><td>Lynn_销量_conv_CBO_面霜类_有目录 <tr><td>CBO <tr><td>$96 <tr><td>78 <tr><td>2.67x <tr><td>0.9% <tr><td>面霜</td><td>
+<tr><td>Lynn_销量_conv_CBO_B5面霜_有目录 <tr><td>CBO <tr><td>$94 <tr><td>135 <tr><td>4.88x <tr><td>0.9% <tr><td>B5面霜 ⭐</td><td>
+<tr><td>Lynn_conv_ABO_美白防晒_有目录 <tr><td>ABO <tr><td>$38 <tr><td>42 <tr><td>3.38x <tr><td>0.2% <tr><td>美白防晒</td><td></p><p>ID-WZ-02特点:
+- 全部使用目录(有目录) + 销量目标
+- ABO/CBO混合策略
+- B5面霜系列ROAS最高(4.88x)</p><p>###<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">账户2: Facerinna-ID-WZ-01 (2344570936042795)
+账户表现: 花费$2,940 <tr><td>订单1,555 <tr><td>GMV $5,234 <tr><td>ROAS 1.78x</p><p><tr><td>系列名称 <tr><td>预算 <tr><td>花费 <tr><td>订单 <tr><td>ROAS <tr><td>CTR <tr><td>类型</td><td>
+</td></tr>----------</td></tr>------</td></tr>------</td></tr>------</td></tr>------</td></tr>-----</td></tr>------</td></tr>
+<tr><td>Elio_conv_销量_ABO_美白防晒_帖子_目录 <tr><td>ABO <tr><td>$678 <tr><td>678 <tr><td>3.37x <tr><td>2.0% <tr><td>帖子+目录 ⭐</td><td>
+<tr><td>Elio_awa_ABO_美白防晒-帖子-cold <tr><td>ABO <tr><td>$531 <tr><td>83 <tr><td>0.47x <tr><td>0.3% <tr><td>知名度</td><td>
+<tr><td>Elio_awa_ABO_B5面霜-帖子-cold <tr><td>ABO <tr><td>$484 <tr><td>77 <tr><td>0.59x <tr><td>0.2% <tr><td>知名度</td><td>
+<tr><td>Elio_awa_ABO_多产品-帖子-cold <tr><td>ABO <tr><td>$422 <tr><td>53 <tr><td>0.38x <tr><td>0.1% <tr><td>知名度</td><td>
+<tr><td>Elio_conv_销量_ABO_B5面霜_帖子_目录 <tr><td>ABO <tr><td>$335 <tr><td>322 <tr><td>3.38x <tr><td>1.1% <tr><td>帖子+目录</td><td>
+<tr><td>Elio_conv_销量_ABO_B5洁面_帖子_目录 <tr><td>ABO <tr><td>$315 <tr><td>305 <tr><td>3.20x <tr><td>0.9% <tr><td>帖子+目录</td><td>
+<tr><td>Elio_awa_ABO_B5家族-帖子-cold <tr><td>ABO <tr><td>$68 <tr><td>14 <tr><td>0.61x <tr><td>0.3% <tr><td>知名度</td><td>
+<tr><td>Elio_awa_CBO_3B1美套组-帖子-cold <tr><td>CBO <tr><td>$41 <tr><td>10 <tr><td>0.84x <tr><td>0.2% <tr><td>知名度</td><td>
+<tr><td>Elio_awa_ABO_积雪草啫喱-帖子-cold <tr><td>ABO <tr><td>$36 <tr><td>4 <tr><td>0.40x <tr><td>0.1% <tr><td>知名度</td><td>
+<tr><td>Elio_awa_ABO_祛痘家族-帖子-cold <tr><td>ABO <tr><td>$30 <tr><td>9 <tr><td>0.84x <tr><td>0.3% <tr><td>知名度</td><td></p><p>ID-WZ-01特点:
+- Elio账户大量投放"知名度(awa)"目标广告
+- 美白防晒帖子+目录组合效果最好(ROAS 3.37x, CTR 2.0%)
+- 纯coldreach知名度广告效果差(ROAS 0.38-0.61x)</p><p>---</p><p>##<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">2.2 MY（马来西亚）市场</p><p>###<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">账户1: Facerinna-MY-WZ-01 (1387713023033469)
+账户表现: 花费$2,189 <tr><td>订单855 <tr><td>GMV $6,309 <tr><td>ROAS 2.88x</p><p><tr><td>系列名称 <tr><td>预算 <tr><td>花费 <tr><td>订单 <tr><td>ROAS <tr><td>CTR <tr><td>类型</td><td>
+</td></tr>----------</td></tr>------</td></tr>------</td></tr>------</td></tr>------</td></tr>-----</td></tr>------</td></tr>
+<tr><td>Lynn_销量_conv_ABO_积雪草Gel_有目录 <tr><td>ABO <tr><td>$516 <tr><td>334 <tr><td>4.89x <tr><td>0.6% <tr><td>积雪草 ⭐</td><td>
+<tr><td>Lynn_sale_ABO_美白防晒_有目录 <tr><td>ABO <tr><td>$430 <tr><td>110 <tr><td>1.81x <tr><td>1.2% <tr><td>美白防晒</td><td>
+<tr><td>Lynn_销量_conv_ABO_美白防晒_有目录 <tr><td>ABO <tr><td>$324 <tr><td>78 <tr><td>1.54x <tr><td>1.1% <tr><td>美白防晒</td><td>
+<tr><td>Lynn_销量_conv_ABO_套组_有目录 <tr><td>ABO <tr><td>$275 <tr><td>117 <tr><td>3.32x <tr><td>0.7% <tr><td>套组</td><td>
+<tr><td>Lynn_销量_conv_ABO_美白防晒_有目录(2) <tr><td>ABO <tr><td>$162 <tr><td>40 <tr><td>1.64x <tr><td>0.5% <tr><td>美白防晒</td><td>
+<tr><td>测试Lynn_销量_conv_CBO_B5洁面_二级页 <tr><td>CBO <tr><td>$127 <tr><td>36 <tr><td>2.48x <tr><td>0.9% <tr><td>B5洁面</td><td>
+<tr><td>Lynn_销量_conv_CBO_warm_套组_有目录 <tr><td>CBO <tr><td>$96 <tr><td>55 <tr><td>4.82x <tr><td>0.5% <tr><td>套组 ⭐</td><td>
+<tr><td>测试Lynn_销量_conv_CBO_面霜类_有目录 <tr><td>CBO <tr><td>$93 <tr><td>17 <tr><td>0.86x <tr><td>1.0% <tr><td>面霜</td><td>
+<tr><td>Lynn_conv_CBO_ASC_面霜类 <tr><td>CBO <tr><td>$84 <tr><td>20 <tr><td>1.88x <tr><td>1.1% <tr><td>ASC面霜</td><td>
+<tr><td>Lynn_销量_conv_ABO_B5面霜_有目录 <tr><td>ABO <tr><td>$83 <tr><td>48 <tr><td>3.79x <tr><td>0.7% <tr><td>B5面霜</td><td></p><p>MY-WZ-01特点:
+- 积雪草Gel系列ROAS最高(4.89x)
+- 套组产品表现稳定(ROAS 3.32x, 4.82x)
+- 全部使用目录+销量目标</p><p>###<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">账户2: Facerinna-MY-WZ-02 (1923203308624999)
+账户表现: 花费$197 <tr><td>订单50 <tr><td>GMV $373 <tr><td>ROAS 1.89x</p><p><tr><td>系列名称 <tr><td>预算 <tr><td>花费 <tr><td>订单 <tr><td>ROAS <tr><td>CTR <tr><td>类型</td><td>
+</td></tr>----------</td></tr>------</td></tr>------</td></tr>------</td></tr>------</td></tr>-----</td></tr>------</td></tr>
+<tr><td>Elio_conv_销量_ABO_帖子_ur_B5洁面 <tr><td>ABO <tr><td>$72 <tr><td>23 <tr><td>2.15x <tr><td>0.3% <tr><td>帖子ur</td><td>
+<tr><td>Elio_conv_销量_ABO_帖子_ur_B5家族 <tr><td>ABO <tr><td>$68 <tr><td>16 <tr><td>2.39x <tr><td>0.2% <tr><td>帖子ur</td><td>
+<tr><td>Elio_awa_ABO_多产品_ur_帖子 <tr><td>ABO <tr><td>$57 <tr><td>11 <tr><td>0.98x <tr><td>0.4% <tr><td>知名度</td><td>
+<tr><td>Elio_conv_销量_ABO_帖子_ur_祛痘 <tr><td>ABO <tr><td>$0 <tr><td>0 <tr><td>0.00x <tr><td>0.0% <tr><td>暂停</td><td>
+<tr><td>Elio_conv_销量_ABO_帖子_ur_B5大家族(2) <tr><td>ABO <tr><td>$0 <tr><td>0 <tr><td>0.00x <tr><td>0.0% <tr><td>暂停</td><td></p><p>MY-WZ-02特点:
+- 几乎无花费，账户未有效启用
+- 有3个系列已暂停但未关闭</p><p>---</p><p>##<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">2.3 TH（泰国）市场</p><p>###<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">账户: Facerinna-TH-WZ-02 (874731065409979)
+账户表现: 花费$3,473 <tr><td>订单90 <tr><td>GMV $832 <tr><td>ROAS 0.24x</p><p><tr><td>系列名称 <tr><td>预算 <tr><td>花费 <tr><td>订单 <tr><td>ROAS <tr><td>CTR <tr><td>类型</td><td>
+</td></tr>----------</td></tr>------</td></tr>------</td></tr>------</td></tr>------</td></tr>-----</td></tr>------</td></tr>
+<tr><td>Lynn_conv_cold_ABO_混合目录_有目录 <tr><td>ABO <tr><td>$1,242 <tr><td>31 <tr><td>0.22x <tr><td>1.2% <tr><td>混合目录</td><td>
+<tr><td>测试Lynn_销量_conv_ABO_ASC_B5面霜_有目录 <tr><td>ABO <tr><td>$548 <tr><td>49 <tr><td>0.91x <tr><td>2.1% <tr><td>B5面霜</td><td>
+<tr><td>Elio_awa_品牌费用_ABO_帖子_无目录_美白防晒 <tr><td>ABO <tr><td>$545 <tr><td>1 <tr><td>0.02x <tr><td>0.1% <tr><td>品牌费-无目录</td><td>
+<tr><td>Elio-conv_品牌费用_ABO_帖子_无目录-混合产品 <tr><td>ABO <tr><td>$457 <tr><td>1 <tr><td>0.01x <tr><td>0.4% <tr><td>品牌费-无目录</td><td>
+<tr><td>测试Lynn_销量_conv_CBO_美白防晒_有目录 <tr><td>CBO <tr><td>$287 <tr><td>6 <tr><td>0.11x <tr><td>1.4% <tr><td>美白防晒</td><td>
+<tr><td>Elio_awa_品牌费用_ABO_帖子_无目录_B5家族 <tr><td>ABO <tr><td>$185 <tr><td>0 <tr><td>0.00x <tr><td>0.1% <tr><td>品牌费-无目录</td><td>
+<tr><td>Lynn_销量_conv_ASC_ABO_面霜类_有目录 <tr><td>ABO <tr><td>$83 <tr><td>2 <tr><td>0.10x <tr><td>1.2% <tr><td>面霜</td><td>
+<tr><td>Elio_awa_品牌费用_ABO_帖子_无目录_抗衰家族 <tr><td>ABO <tr><td>$78 <tr><td>0 <tr><td>0.00x <tr><td>0.1% <tr><td>品牌费-无目录</td><td>
+<tr><td>Elio_awa_品牌费用_ABO_帖子_无目录_多产品 <tr><td>ABO <tr><td>$47 <tr><td>0 <tr><td>0.00x <tr><td>0.1% <tr><td>品牌费-无目录</td><td></p><p>TH市场问题分析:
+1. 大量"品牌费用"广告无目录 - Elio_awa系列花费$1,312但订单仅2个
+   - 问题: "无目录"意味着没有绑定商品目录，无法追踪转化
+2. 美白防晒/混合目录表现差 - ROAS仅0.11-0.22x
+3. B5面霜 ASC系列相对较好 - ROAS 0.91x，但CTR 2.1%较高</p><p>---</p><p>#<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">三、广告组定向设置分析</p><p>##<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">典型广告组配置 (ID-WZ-02 Lynn_美白防晒)</p><p><tr><td>参数 <tr><td>设置</td><td>
+</td></tr>------</td></tr>------</td></tr>
+<tr><td>优化目标 <tr><td>OFFSITE_CONVERSIONS</td><td>
+<tr><td>计费事件 <tr><td>IMPRESSIONS</td><td>
+<tr><td>日预算 <tr><td>$500-1500</td><td>
+<tr><td>年龄范围 <tr><td>18-49岁</td><td>
+<tr><td>性别 <tr><td>女</td><td>
+<tr><td>国家 <tr><td>ID</td><td>
+<tr><td>位置类型 <tr><td>home, recent</td><td>
+<tr><td>版位 <tr><td>FB+IG+其他 / 仅IG</td><td>
+<tr><td>品牌安全 <tr><td>FACEBOOK_RELAXED, AN_RELAXED</td><td>
+<tr><td>转化事件 <tr><td>PURCHASE</td><td></p><p>##<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">Elio 知名度广告组配置 (ID-WZ-01)</p><p><tr><td>参数 <tr><td>设置</td><td>
+</td></tr>------</td></tr>------</td></tr>
+<tr><td>优化目标 <tr><td>OUTCOME_AWARENESS</td><td>
+<tr><td>版位 <tr><td>帖子-cold</td><td>
+<tr><td>特点 <tr><td>无目录绑定，纯曝光引流</td><td></p><p>---</p><p>#<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">四、关键发现与建议</p><p>##<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">4.1 ID市场
+✅ 可复用模式:
+- 美白防晒 + 帖子 + 目录 + pu → ROAS 3.37x
+- B5面霜 + 目录 → ROAS 4.88x</p><p>❌ 需优化模式:
+- 纯coldreach知名度广告 (awa) → ROAS 0.38-0.61x，效果差</p><p>##<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">4.2 MY市场
+✅ 可复用模式:
+- 积雪草Gel + 目录 → ROAS 4.89x
+- 套组 + warm + CBO → ROAS 4.82x</p><p>⚠️ 问题:
+- Elio账户(WZ-02)未有效启用，建议合并或重启</p><p>##<h1 style="color:#2c3e50;border-bottom:2px solid #3498db;padding-bottom:10px;">4.3 TH市场
+❌ 严重问题:
+- "品牌费用"广告无目录绑定 → 无法转化
+- 美白防晒/混合目录 → ROAS 仅0.11-0.22x
+- TH市场整体不适合当前产品策略</p><p>建议:
+1. 关闭所有"无目录"广告
+2. 审查产品-市场匹配度
+3. 考虑复制ID/MY成功经验(积雪草、B5面霜)</p><p>---</p><p>报告生成时间: 2026-04-23  
+数据来源: Meta Marketing API (14天窗口)  
+
+</body>
+</html>
